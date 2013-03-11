@@ -65,3 +65,24 @@ So when I finally had the routes rendering on the server and I can see that the 
         }
 ```
 
+##An Angular directive for a product list
+
+With those problems solved, the main parts left are: a directive for displaying some information, such as a list of products, and some code to pull that product list from the database.  First, a simple AngularJS directive:
+
+```javascript
+viewMod.directive('productList', function($resource) {
+    return {
+      restrict: 'E',
+      replace: true,
+      transclude: false,
+      //scope: { products: { data: [ { name: 'test', price: 1 }] } },
+      template: '<li ng-repeat="product in products">{{product.name}} {{product.price}}</li>',
+      link: function(scope, element, attrs) {
+        var Product = $resource('/products');
+        scope.products = Product.query({type: scope.params.type}, function() { });
+      }
+    }
+  });
+```
+
+That allows me to code my product list view very simply: `<product-list/>`
