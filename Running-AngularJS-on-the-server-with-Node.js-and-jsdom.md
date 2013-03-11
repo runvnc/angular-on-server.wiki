@@ -1,4 +1,4 @@
-We need to pre-render pages on the server for Google to index.  We don't want to have to repeat ourselves on the back end.  I found a few examples of server-side rendering that with Backbone applications, but none showing how to do it with AngularJS.
+We need to pre-render pages on the server for Google to index.  We don't want to have to repeat ourselves on the back end.  I found a few examples of server-side rendering that with Backbone applications, but none showing how to do it with AngularJS.  To make this work I have modified a couple of Node modules, jsdom and xmlhttprequest.  They are loaded from local subdirectories (/jsdom-with-xmlhttprequest and /xmlhttprequest).
 
 ##First problem: jsdom has no XMLHttpRequest
 
@@ -43,3 +43,25 @@ app.get "*", (req, res, next) ->
     delay 50, ->
       res.end window.document.innerHTML
 ```
+
+##Extra /'s
+
+For some reason XMLHttpRequests from the server-side Angular app still weren't all going through.  Eventually I realized that some of them looked like '//products.html' instead of '/products.html'.  So, as a quick solution, I just added a few extra routes to handle those requests.
+
+##ngView contents initially cleared
+
+So when I finally have the routes rendering on the server and I can see that the HTML is correct, unfortunately the browser was still showing me a blank space where the view corresponding to my route was supposed to be, and then filling it in a few milliseconds later.  The culprit turned out to be a single line in Angular's ngView directive.  So (in script.js) I made a 'prerendered' directive that is exactly the same as ngView, but has that line commented out:
+
+```javascript
+    //...
+    function update() {
+        var locals = $route.current && $route.current.locals,
+            template = locals && locals.$template;
+
+        if (template) {
+        //...
+        } else {
+          //clearContent();
+        }
+```
+
