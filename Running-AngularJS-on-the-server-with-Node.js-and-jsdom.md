@@ -4,7 +4,7 @@ Note: You will need to install rethinkdb (http://www.rethinkdb.com/docs/install/
 
 ##First problem: jsdom has no XMLHttpRequest
 
-After I eventually got a very basic AngularJS example running on the server, I moved on to routing.  The first problem I ran into was that jsdom just stubs out the Window objects XMLHttpRequest, so it doesn't do anything.
+After I eventually got a very basic AngularJS example running on the server, I moved on to routing.  The first problem I ran into was that jsdom just stubs out the Window object's XMLHttpRequest, so it doesn't do anything.
 Solution was pretty simple -- modify a line in lib/jsdom/browser/index.js:
 
 ```javascript
