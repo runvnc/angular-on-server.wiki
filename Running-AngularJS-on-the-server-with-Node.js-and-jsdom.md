@@ -65,6 +65,7 @@ So when I finally had the routes rendering on the server and I can see that the 
         } else {
           //clearContent();
         }
+        //...
 ```
 
 ##An Angular directive for a product list
