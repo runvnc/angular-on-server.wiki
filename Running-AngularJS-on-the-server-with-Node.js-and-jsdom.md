@@ -1,4 +1,4 @@
-We need to pre-render pages on the server for Google to index.  We don't want to have to repeat ourselves on the back end.  I found a few examples of server-side rendering that with Backbone applications, but none showing how to do it with AngularJS.  To make this work I have modified a couple of Node modules, jsdom and xmlhttprequest.  They are loaded from local subdirectories (/jsdom-with-xmlhttprequest and /xmlhttprequest).
+We need to pre-render pages on the server for Google to index.  We don't want to have to repeat ourselves on the back end.  I found a few examples of server-side rendering for Backbone applications, but none showing how to do it with AngularJS.  To make this work I have modified a couple of Node modules, jsdom and xmlhttprequest.  They are loaded from local subdirectories (/jsdom-with-xmlhttprequest and /xmlhttprequest).
 
 ##First problem: jsdom has no XMLHttpRequest
 
