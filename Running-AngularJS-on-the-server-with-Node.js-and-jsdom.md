@@ -2,6 +2,8 @@ We need to pre-render pages on the server for Google to index.  We don't want to
 
 Note: You will need to install rethinkdb (http://www.rethinkdb.com/docs/install/) and start the server up (run a command like `rethinkdb &`) before attempting to run the code in this repo.
 
+Note2: There may be a few details or pieces of code that I forgot to mention on this page, but the code in this repo should work ok if you clone it as a starting point.
+
 ##First problem: jsdom has no XMLHttpRequest
 
 After I eventually got a very basic AngularJS example running on the server, I moved on to routing.  The first problem I ran into was that jsdom just stubs out the Window object's XMLHttpRequest, so it doesn't do anything.
