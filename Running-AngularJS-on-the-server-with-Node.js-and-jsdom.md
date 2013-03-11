@@ -1,5 +1,7 @@
 We need to pre-render pages on the server for Google to index.  We don't want to have to repeat ourselves on the back end.  I found a few examples of server-side rendering for Backbone applications, but none showing how to do it with AngularJS.  To make this work I have modified a couple of Node modules, jsdom and xmlhttprequest.  They are loaded from local subdirectories (/jsdom-with-xmlhttprequest and /xmlhttprequest).
 
+Note: You will need to install rethinkdb (http://www.rethinkdb.com/docs/install/) and start the server up (run a command like `rethinkdb &`) before attempting to run the code in this repo.
+
 ##First problem: jsdom has no XMLHttpRequest
 
 After I eventually got a very basic AngularJS example running on the server, I moved on to routing.  The first problem I ran into was that jsdom just stubs out the Window objects XMLHttpRequest, so it doesn't do anything.
@@ -85,4 +87,21 @@ viewMod.directive('productList', function($resource) {
   });
 ```
 
-That allows me to code my product list view very simply: `<product-list/>`
+That allows me to code my product list view very simply: `<product-list/>`  Not a terribly useful shorthand in this case, but its fun to be able to use a custom element name, and could come in hand for defining custom components.
+
+##Serving up data from RethinkDB
+
+Last major aspect of this is responding to GET requests with product data:
+
+```coffeescript
+getProducts = (req, res) ->
+  if req.query.type is 'undefined'
+    db.table('products').run().collect (products) ->
+      res.end JSON.stringify(products)
+  else
+    db.table('products').filter({type: req.query.type}).run().collect (products) ->
+      res.end JSON.stringify(products)
+
+app.get '/products', (req, res, next) ->
+  getProducts req, res
+```
