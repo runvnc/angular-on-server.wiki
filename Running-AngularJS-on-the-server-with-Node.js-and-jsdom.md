@@ -50,7 +50,7 @@ For some reason XMLHttpRequests from the server-side Angular app still weren't a
 
 ##ngView contents initially cleared
 
-So when I finally have the routes rendering on the server and I can see that the HTML is correct, unfortunately the browser was still showing me a blank space where the view corresponding to my route was supposed to be, and then filling it in a few milliseconds later.  The culprit turned out to be a single line in Angular's ngView directive.  So (in script.js) I made a 'prerendered' directive that is exactly the same as ngView, but has that line commented out:
+So when I finally have the routes rendering on the server and I can see that the HTML being served by my Node program is correct, unfortunately the browser was still showing me a blank space where the view corresponding to my route was supposed to be, and then filling it in a few milliseconds later.  The culprit turned out to be a single line in Angular's ngView directive.  So (in script.js) I made a 'prerendered' directive that is exactly the same as ngView, but has that line commented out:
 
 ```javascript
     //...
