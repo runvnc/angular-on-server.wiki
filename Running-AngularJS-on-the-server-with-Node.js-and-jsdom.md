@@ -77,7 +77,6 @@ viewMod.directive('productList', function($resource) {
       restrict: 'E',
       replace: true,
       transclude: false,
-      //scope: { products: { data: [ { name: 'test', price: 1 }] } },
       template: '<li ng-repeat="product in products">{{product.name}} {{product.price}}</li>',
       link: function(scope, element, attrs) {
         var Product = $resource('/products');
@@ -105,3 +104,7 @@ getProducts = (req, res) ->
 app.get '/products', (req, res, next) ->
   getProducts req, res
 ```
+
+##Questions / Need help
+
+If you have questions about running AngularJS on the server, or need help with a project involving technologies like AngularJS, Node.js, CoffeeScript or JavaScript, send an email to ithkuil@gmail.com.
