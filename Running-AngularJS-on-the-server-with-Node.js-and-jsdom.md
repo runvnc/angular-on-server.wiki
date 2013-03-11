@@ -30,7 +30,7 @@ When I visit a page on the site, such as /Catalog, I need to render that using A
   }
 ```
 
-Then, in the Node server code, I use Angular's $apply to run within the main controller's scope:
+Then, in the Node server code, I use Angular's $apply to run setLocation within the main controller's scope:
 
 ```coffeescript
 app.get "*", (req, res, next) ->
