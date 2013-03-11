@@ -13,9 +13,33 @@ XMLHttpRequest: require('../../../../xmlhttprequest').XMLHttpRequest,
 
 ##Helping XMLHttpRequest find stuff
 
-Turns out that as the requests were being made from the Angular app on the server, XMLHttpRequest was able to guess that we were pulling from localhost, but didn't know what port to use.  So I just modified the start of the open method:
+Turns out that as the requests were being made from the Angular app on the server, XMLHttpRequest was able to guess that we were pulling from localhost, but didn't know what port to use.  So I just modified the start of the open method in lib/XmlHttpRequest.js:
 
 ``` javascript
 this.open = function(method, url, async, user, password) {
     url = 'http://localhost:3002/' + url;
+```
+
+##Passing paths from Express into the Angular router
+
+When I visit a page on the site, such as /Catalog, I need to render that using Angular JS.  So I added a method to my controller (in public/js/script.js) that I can call from global scope:
+
+```javascript
+  $scope.setLocation = function(url) {
+    $scope.$location.path(url);
+  }
+```
+
+The, in the Node server code, I use Angular's $apply to run within the main controller's scope:
+
+```coffeescript
+app.get "*", (req, res, next) ->
+  e = window.document.getElementById 'mainctl'
+  if window.angular?
+    scope = window.angular.element(e).scope()
+    scope.$apply ->
+      scope.setLocation req.url
+      return undefined
+    delay 50, ->
+      res.end window.document.innerHTML
 ```
