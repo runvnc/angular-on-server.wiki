@@ -10,3 +10,12 @@ Solution was pretty simple -- modify a line in lib/jsdom/browser/index.js:
 XMLHttpRequest: require('../../../../xmlhttprequest').XMLHttpRequest,
 ...
 ```
+
+##Helping XMLHttpRequest find stuff
+
+Turns out that as the requests were being made from the Angular app on the server, XMLHttpRequest was able to guess that we were pulling from localhost, but didn't know what port to use.  So I just modified the start of the open method:
+
+``` javascript
+this.open = function(method, url, async, user, password) {
+    url = 'http://localhost:3002/' + url;
+```
