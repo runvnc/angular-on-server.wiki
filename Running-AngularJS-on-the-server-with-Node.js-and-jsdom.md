@@ -87,7 +87,7 @@ viewMod.directive('productList', function($resource) {
   });
 ```
 
-That allows me to code my product list view very simply: `<product-list/>`  Not a terribly useful shorthand in this case, but its fun to be able to use a custom element name, and could come in hand for defining custom components.
+That allows me to code my product list view very simply: `<product-list/>`  Not a terribly useful shorthand in this case, but its fun to be able to use a custom element name, and could come in handy for defining custom components.
 
 ##Serving up data from RethinkDB
 
