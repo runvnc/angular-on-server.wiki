@@ -1,3 +1,9 @@
+# Update
+This was several years ago. The new way to do this is here: https://angular.io/guide/universal
+Also see https://prerender.io/
+
+----------------------------------------------------------------
+
 We need to pre-render pages on the server for Google to index.  We don't want to have to repeat ourselves on the back end.  I found a few examples of server-side rendering for Backbone applications, but none showing how to do it with AngularJS.  To make this work I have modified a couple of Node modules, jsdom and xmlhttprequest.  They are loaded from local subdirectories (/jsdom-with-xmlhttprequest and /xmlhttprequest).
 
 **Newest Note: Last time I tried rethinkdb (after I wrote this initially) the API had changed and actually the package in npm just didn't work. So you probably want to just drop all of the rethinkdb stuff from the example code in this repo -- its not necessary anyway.**
@@ -110,6 +116,3 @@ app.get '/products', (req, res, next) ->
   getProducts req, res
 ```
 
-## Questions / Need help
-
-If you have questions about running AngularJS on the server, or need help with a project involving technologies like AngularJS, Node.js, CoffeeScript or JavaScript, send an email to ithkuil@gmail.com.
